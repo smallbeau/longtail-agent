@@ -1,0 +1,36 @@
+# Capture real UI screenshots from the live GitHub Pages site.
+# Trigger: Actions tab -> "Capture UI screenshots" -> Run workflow.
+# The run drives the live demo in headless Chromium, screenshots the four
+# tabs with live CoinGecko/Solana data, and commits the PNGs to screenshots/.
+# Data by CoinGecko API.
+name: Capture UI screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright + Chromium
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm i playwright
+          npx playwright install --with-deps chromium
+      - name: Capture the four tabs
+        run: node tools/shot.mjs
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          git diff --cached --quiet && echo "no new screenshots" && exit 0
+          git commit -m "docs: UI screenshots from live Pages demo"
+          git push
