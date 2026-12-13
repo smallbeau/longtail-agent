@@ -1,0 +1,82 @@
+1
+00:00:00,000 --> 00:00:06,128
+Every day, hundreds of new tokens launch on Solana. Most have thin
+liquidity, concentrated holders, and moves
+
+2
+00:00:06,128 --> 00:00:12,144
+with no explanation. Manual due diligence can't keep up - and AI
+summaries too often invent numbers. Solana
+
+3
+00:00:12,144 --> 00:00:18,160
+Token Scout does it differently: every conclusion comes from real
+CoinGecko data, with its source attached.
+
+4
+00:00:18,160 --> 00:00:24,338
+Paste a mint or a symbol - here, BONK - and the scout pulls live
+prices, pools, and reserves from CoinGecko
+
+5
+00:00:24,338 --> 00:00:30,573
+Onchain, listing and category data from CoinGecko REST, and mint
+authorities and holders from Solana RPC. It
+
+6
+00:00:30,573 --> 00:00:36,577
+scores risk with transparent rules: live mint authority, thin
+liquidity, holder concentration, pool age.
+
+7
+00:00:36,577 --> 00:00:42,870
+Nothing is hidden: open the sources drawer and every number shows
+its endpoint and timestamp. When data can't
+
+8
+00:00:42,870 --> 00:00:47,720
+be verified - like holder concentration here - the memo says so
+instead of guessing.
+
+9
+00:00:47,720 --> 00:00:53,298
+The same engine explains moves. Today's biggest mover is up almost
+four hundred percent in twenty-four hours.
+
+10
+00:00:53,298 --> 00:00:58,927
+The scout compares it with its category, reads buy and sell flow,
+and flags fresh pools and trending attention
+
+11
+00:00:58,927 --> 00:01:02,560
+- then says plainly what the data cannot tell you, like off-chain
+news.
+
+12
+00:01:02,560 --> 00:01:08,720
+The new-pool brief screens the newest Solana pools every day and
+grades them: watch, caution, or avoid.
+
+13
+00:01:08,720 --> 00:01:16,254
+And the wallet lookup values any address read-only - SOL plus SPL
+and Token-2022 holdings at CoinGecko prices.
+
+14
+00:01:16,254 --> 00:01:18,240
+It never signs, never trades.
+
+15
+00:01:18,240 --> 00:01:25,005
+CoinGecko data drives every output. Solana is the data domain and
+the read-only integration surface. The code
+
+16
+00:01:25,005 --> 00:01:31,646
+is open source, the CLI reproduces every memo, and every screen
+carries Data by CoinGecko API. Solana Token
+
+17
+00:01:31,646 --> 00:01:33,880
+Scout - due diligence you can check.

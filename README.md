@@ -185,8 +185,27 @@ differ because the market moved, which is the point.
 
 ## Screenshots
 
-<!-- Submission screenshots are added during the Dec 13–15 submission push:
-     web UI memo view, why-move view, brief view, wallet view. -->
+Live UI on 2026-12-13, real data (captured from the deployed demo above):
+
+![Due-diligence memo for BONK — 5/100, lower risk; price, 24h change, market cap, liquidity and volume, all sourced](screenshots/ui-memo-bonk.png)
+
+*Due-diligence memo (BONK): 5/100 lower risk, $0.00000190, −0.69% 24h, $167.10M market cap, $1.26M liquidity, $10.23M 24h volume. Top-10 holder share honestly shown as n/a — RPC rate-limited at capture time, never filled in.*
+
+![Why did it move — CONCENTRIC, the day's biggest trending mover](screenshots/ui-why-mover.png)
+
+*Why did it move (CONCENTRIC, +378.43% 24h): 29,234 buys vs 22,645 sells (56% buy-side) across 6,654 traders, $25.03K top-pool reserve, 14 new pools in 7 days, trending attention — plus what the data cannot tell you.*
+
+![New-pool brief — 20 newest Solana pools graded](screenshots/ui-brief.png)
+
+*New-pool brief: 20 newest pools screened and graded watch / caution / avoid against liquidity depth, authority checks and trader counts.*
+
+![Wallet lookup — read-only valuation](screenshots/ui-wallet.png)
+
+*Wallet lookup (read-only): 14.9960 SOL = $872.52, 0 token accounts. No signing, no transactions.*
+
+## Demo video
+
+[Watch the 94-second demo (MP4, 8.9 MB)](demo.mp4) — the problem, the BONK memo, the CONCENTRIC move explainer, the new-pool brief and the read-only wallet lookup, narrated with subtitles.
 
 ## License
 
