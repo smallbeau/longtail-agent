@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Token Scout — agent due diligence · Data by CoinGecko API</title>
+<meta name="description" content="An AI-agent-style scout for Solana tokens: sourced due-diligence memos, move explanations, new-pool screening and read-only wallet valuation. Data by CoinGecko API.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◎</span>
+      <div>
+        <h1>Solana Token Scout</h1>
+        <p class="tag">Agent due diligence for Solana tokens — every number sourced, nothing invented.</p>
+      </div>
+    </div>
+    <div class="attrib" title="Attribution required on every screen showing data">Data by CoinGecko API</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p>Paste a Solana mint address (or a symbol like <code>BONK</code>) and the scout gathers price history, liquidity, holder concentration, onchain security flags and category context — then writes a memo where <strong>every figure cites its endpoint</strong>. Missing data is labelled missing, never filled in.</p>
+    <div class="chips" id="presets">
+      <span>Try:</span>
+      <button data-mint="So11111111111111111111111111111111111111112">SOL (wrapped)</button>
+      <button data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
+      <button data-mint="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">JUP</button>
+      <button data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+      <button id="chip-trending">Today's biggest mover →</button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="memo" class="active">Due-diligence memo</button>
+    <button role="tab" data-tab="why">Why did it move?</button>
+    <button role="tab" data-tab="brief">New-pool brief</button>
+    <button role="tab" data-tab="wallet">Wallet lookup</button>
+  </nav>
+
+  <section id="tab-memo" class="panel active">
+    <form id="memo-form" class="search">
+      <input id="memo-input" type="text" placeholder="Solana mint address or symbol (e.g. BONK)" autocomplete="off" spellcheck="false">
+      <button type="submit">Scout it</button>
+    </form>
+    <div id="memo-status" class="status" aria-live="polite"></div>
+    <div id="memo-result"></div>
+  </section>
+
+  <section id="tab-why" class="panel">
+    <form id="why-form" class="search">
+      <input id="why-input" type="text" placeholder="Mint or symbol with a sharp 24h move" autocomplete="off" spellcheck="false">
+      <button type="submit">Explain the move</button>
+    </form>
+    <div class="chips"><button id="why-top">Explain today's biggest trending mover</button></div>
+    <div id="why-status" class="status" aria-live="polite"></div>
+    <div id="why-result"></div>
+  </section>
+
+  <section id="tab-brief" class="panel">
+    <p class="hint">Screens the newest Solana pools against simple risk rules (liquidity depth, live mint/freeze authority via one batched RPC call, trader count). Screening is not endorsement — most new pools fail.</p>
+    <div class="search"><button id="brief-run" type="button">Run today's brief</button></div>
+    <div id="brief-status" class="status" aria-live="polite"></div>
+    <div id="brief-result"></div>
+  </section>
+
+  <section id="tab-wallet" class="panel">
+    <p class="hint">Read-only: paste any Solana address to value its SOL + token holdings with CoinGecko prices. No signing, no transactions — the scout only reads public RPC data.</p>
+    <form id="wallet-form" class="search">
+      <input id="wallet-input" type="text" placeholder="Solana wallet address" autocomplete="off" spellcheck="false">
+      <button type="submit">Value wallet</button>
+    </form>
+    <div id="wallet-status" class="status" aria-live="polite"></div>
+    <div id="wallet-result"></div>
+  </section>
+
+  <section class="how">
+    <h2>How the scout works</h2>
+    <div class="grid3">
+      <div class="card"><h3>1 · Gather</h3><p>CoinGecko Onchain (GeckoTerminal) for pools, reserves, trades and OHLCV; CoinGecko REST for listings, categories and market data; Solana JSON-RPC for mint/freeze authorities, largest holders and wallet accounts.</p></div>
+      <div class="card"><h3>2 · Judge</h3><p>Transparent risk rules score live authorities, thin liquidity, holder concentration, pool age and volume churn. Each flag shows its evidence — no black box.</p></div>
+      <div class="card"><h3>3 · Cite</h3><p>Every figure carries its source endpoint and fetch time. If an endpoint rate-limits or returns nothing, the memo says so instead of guessing.</p></div>
+    </div>
+    <p class="hint">Headless twin: <code>node cli.mjs memo BONK</code> runs the same pipeline in a terminal (see the repo README). Built for the Superteam × CoinGecko “Long Tail” hackathon, AI Agents track.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>Data by CoinGecko API</span> · Solana data via public JSON-RPC (read-only) · Automated summaries of public data — not financial advice.
+  <br>Solana Token Scout · <a href="https://github.com/smallbeau/longtail-agent">GitHub repo</a> · Superteam × CoinGecko Long Tail hackathon (AI Agents track)
+</footer>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
